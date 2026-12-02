@@ -333,6 +333,7 @@ When deploying contracts, you should use the latest released version of Solidity
     * [gosh.poseidon](#goshposeidon)
     * [gosh.zkhalo2verify](#goshzkhalo2verify)
     * [gosh.zkhalo2VerifyWithVK](#goshzkhalo2verifywithvk)
+    * [gosh.blsPopVerify](#goshblspopverify)
     * [gosh.check_layer_hash](#goshcheck_layer_hash)
   * [Exponentiation](#exponentiation)
   * [selfdestruct](#selfdestruct)
@@ -5600,6 +5601,19 @@ Same Halo2 KZG-SHPLONK verifier as `gosh.zkhalo2verify` but with a caller-suppli
 
 ```TVMSolidity
 bool ok = gosh.zkhalo2VerifyWithVK(vkBlob, public_inputs, proof);
+```
+
+#### gosh.blsPopVerify
+```TVMSolidity
+gosh.blsPopVerify(TvmSlice pubkey, TvmSlice context, TvmSlice signature) returns (bool)
+```
+
+Checks a BLS12-381 proof of possession (TVM opcode `BLSPOPVERIFY`, `0xC7 0x4C`): `signature` must be a min-pk signature by the owner of `pubkey` over `pubkey ‖ context` with the domain separation tag `BLS_POP_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_`. `pubkey` is the 48-byte compressed G1 key, `signature` the 96-byte compressed G2 signature, `context` any whole number of bytes (empty, or for example the 256-bit account id of the wallet the key is registered from, which stops anyone from replaying the proof from another wallet). Returns `false` for wrong lengths, a `context` that is not whole bytes, points that do not decode or lie outside the subgroup, the identity key and a wrong signature; it never throws on the operand values. Costs 61000 gas.
+
+```TVMSolidity
+TvmBuilder ctx;
+ctx.store(wallet.value);
+bool ok = gosh.blsPopVerify(TvmSlice(bls_pubkey), ctx.toSlice(), TvmSlice(pop));
 ```
 
 #### gosh.check_layer_hash

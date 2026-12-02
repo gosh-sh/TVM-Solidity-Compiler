@@ -1,3 +1,7 @@
+### Unreleased
+Compiler features:
+* Supported `gosh.blsPopVerify(TvmSlice pubkey, TvmSlice context, TvmSlice signature) returns (bool)`: BLS12-381 proof-of-possession check, TVM instruction `BLSPOPVERIFY` (`C74C`). The signed message is `pubkey ‖ context`, the DST is `BLS_POP_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_`. Needs a `tvm-sdk` whose assembler knows `BLSPOPVERIFY` and a node whose VM executes it; until the `tvm-sdk` pin is moved, a contract that calls it fails to assemble with `Unknown operation BLSPOPVERIFY`.
+
 ### 0.81.1 (2026-10-26)
 Bugfixes:
 * `gosh.keccak256` did not compile. The front-end emitted the `KECCAK256` instruction, but the pinned `tvm-sdk` assembler did not know the mnemonic and failed with `Unknown operation KECCAK256`. Code generation is unchanged for every source that does not call it.
