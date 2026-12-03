@@ -1654,6 +1654,7 @@ public:
 		GoshSHA256,
 		GoshKECCAK256,
 		GoshBLSPOPVERIFY,
+		GoshBLSPOPVERIFYWallet,
 		GoshVergrth16,
 		GoshPoseidon,
 		GoshZKHALO2VERIFY,

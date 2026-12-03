@@ -3463,6 +3463,7 @@ std::string FunctionType::richIdentifier() const
 	case Kind::GoshSHA256: id += "goshsha256"; break;
 	case Kind::GoshKECCAK256: id += "goshkeccak256"; break;
 	case Kind::GoshBLSPOPVERIFY: id += "goshblspopverify"; break;
+	case Kind::GoshBLSPOPVERIFYWallet: id += "goshblspopverifywallet"; break;
 	case Kind::GoshVergrth16: id += "goshvergrth16"; break;
 	case Kind::GoshZKHALO2VERIFYWithVK: id += "goshzkhalo2verifywithvk"; break;
 	case Kind::GoshPoseidon: id += "goshposeidon"; break;
@@ -5727,6 +5728,18 @@ MemberList::MemberMap MagicType::nativeMembers(ASTNode const*) const
 				{{}, {}, {}},
 				{{}},
 				FunctionType::Kind::GoshBLSPOPVERIFY,
+				StateMutability::Pure
+		)});
+
+		// Overload that binds the proof to a wallet: context = wallet.value (256-bit account id).
+		members.push_back({
+			"blsPopVerify",
+			TypeProvider::function(
+				{TypeProvider::tvmslice(), TypeProvider::address(), TypeProvider::tvmslice()},
+				{TypeProvider::boolean()},
+				{{}, {}, {}},
+				{{}},
+				FunctionType::Kind::GoshBLSPOPVERIFYWallet,
 				StateMutability::Pure
 		)});
 
