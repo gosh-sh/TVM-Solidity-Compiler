@@ -1653,6 +1653,7 @@ public:
 		GoshSHA1,
 		GoshSHA256,
 		GoshKECCAK256,
+		GoshBLSPOPVERIFYWallet,
 		GoshVergrth16,
 		GoshPoseidon,
 		GoshZKHALO2VERIFY,

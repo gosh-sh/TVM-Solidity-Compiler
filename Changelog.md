@@ -1,3 +1,7 @@
+### Unreleased
+Compiler features:
+* Added `gosh.blsPopVerify(TvmSlice pubkey, address wallet, TvmSlice signature) returns (bool)` to verify a BLS12-381 proof of possession bound to a wallet. The signed message contains the public key followed by the wallet's 256-bit account id. Assembling and executing contracts that call this function requires TVM SDK and VM support for `BLSPOPVERIFY` (`C74C`).
+
 ### 0.81.1 (2026-10-26)
 Bugfixes:
 * `gosh.keccak256` did not compile. The front-end emitted the `KECCAK256` instruction, but the pinned `tvm-sdk` assembler did not know the mnemonic and failed with `Unknown operation KECCAK256`. Code generation is unchanged for every source that does not call it.

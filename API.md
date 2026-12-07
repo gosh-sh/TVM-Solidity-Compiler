@@ -333,6 +333,7 @@ When deploying contracts, you should use the latest released version of Solidity
     * [gosh.poseidon](#goshposeidon)
     * [gosh.zkhalo2verify](#goshzkhalo2verify)
     * [gosh.zkhalo2VerifyWithVK](#goshzkhalo2verifywithvk)
+    * [gosh.blsPopVerify](#goshblspopverify)
     * [gosh.check_layer_hash](#goshcheck_layer_hash)
   * [Exponentiation](#exponentiation)
   * [selfdestruct](#selfdestruct)
@@ -5600,6 +5601,19 @@ Same Halo2 KZG-SHPLONK verifier as `gosh.zkhalo2verify` but with a caller-suppli
 
 ```TVMSolidity
 bool ok = gosh.zkhalo2VerifyWithVK(vkBlob, public_inputs, proof);
+```
+
+#### gosh.blsPopVerify
+```TVMSolidity
+gosh.blsPopVerify(TvmSlice pubkey, address wallet, TvmSlice signature) returns (bool)
+```
+
+Checks a wallet-bound BLS12-381 proof of possession using TVM opcode `BLSPOPVERIFY` (`0xC7 0x4C`, 61000 gas). `pubkey` is a 48-byte compressed G1 key and `signature` is a 96-byte compressed G2 signature over the public key followed by the wallet's 256-bit account id (`wallet.value`, 32 bytes). The workchain is excluded from the signed message. The domain separation tag is `BLS_POP_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_`.
+
+The function returns `false` for incorrect key or signature lengths, invalid points, points outside the subgroup, the identity key, or a signature that fails verification. Use a wallet address the contract verifies, such as `msg.sender` for a staking request.
+
+```TVMSolidity
+bool ok = gosh.blsPopVerify(TvmSlice(bls_pubkey), wallet, TvmSlice(pop));
 ```
 
 #### gosh.check_layer_hash
