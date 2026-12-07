@@ -1162,8 +1162,8 @@ dependencies = [
 
 [[package]]
 name = "tvm_abi"
-version = "3.1.0"
-source = "git+https://github.com/tvmlabs/tvm-sdk.git?branch=bls_pop#bab8be1eb9186627c49e12418388da8f214c67aa"
+version = "3.1.1"
+source = "git+https://github.com/tvmlabs/tvm-sdk.git?tag=v3.1.1-rc.an#88af2954d92667383e58ea6bdf12ae2061bca95a"
 dependencies = [
  "anyhow",
  "chrono",
@@ -1179,8 +1179,8 @@ dependencies = [
 
 [[package]]
 name = "tvm_assembler"
-version = "3.1.0"
-source = "git+https://github.com/tvmlabs/tvm-sdk.git?branch=bls_pop#bab8be1eb9186627c49e12418388da8f214c67aa"
+version = "3.1.1"
+source = "git+https://github.com/tvmlabs/tvm-sdk.git?tag=v3.1.1-rc.an#88af2954d92667383e58ea6bdf12ae2061bca95a"
 dependencies = [
  "anyhow",
  "clap",
@@ -1201,8 +1201,8 @@ dependencies = [
 
 [[package]]
 name = "tvm_block"
-version = "3.1.0"
-source = "git+https://github.com/tvmlabs/tvm-sdk.git?branch=bls_pop#bab8be1eb9186627c49e12418388da8f214c67aa"
+version = "3.1.1"
+source = "git+https://github.com/tvmlabs/tvm-sdk.git?tag=v3.1.1-rc.an#88af2954d92667383e58ea6bdf12ae2061bca95a"
 dependencies = [
  "anyhow",
  "base64",
@@ -1220,8 +1220,8 @@ dependencies = [
 
 [[package]]
 name = "tvm_types"
-version = "3.1.0"
-source = "git+https://github.com/tvmlabs/tvm-sdk.git?branch=bls_pop#bab8be1eb9186627c49e12418388da8f214c67aa"
+version = "3.1.1"
+source = "git+https://github.com/tvmlabs/tvm-sdk.git?tag=v3.1.1-rc.an#88af2954d92667383e58ea6bdf12ae2061bca95a"
 dependencies = [
  "aes",
  "anyhow",
@@ -1251,8 +1251,8 @@ dependencies = [
 
 [[package]]
 name = "tvm_vm"
-version = "3.1.0"
-source = "git+https://github.com/tvmlabs/tvm-sdk.git?branch=bls_pop#bab8be1eb9186627c49e12418388da8f214c67aa"
+version = "3.1.1"
+source = "git+https://github.com/tvmlabs/tvm-sdk.git?tag=v3.1.1-rc.an#88af2954d92667383e58ea6bdf12ae2061bca95a"
 dependencies = [
  "anyhow",
  "chrono",

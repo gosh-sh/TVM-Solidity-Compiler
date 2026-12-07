@@ -18,10 +18,10 @@ strip-ansi-escapes = '0.2'
 clap = { features = ['derive'], version = '4.5' }
 serde = { features = ['derive'], version = '1.0' }
 
-tvm_assembler = { git = 'https://github.com/tvmlabs/tvm-sdk.git', branch = "bls_pop", features = [
+tvm_assembler = { git = 'https://github.com/tvmlabs/tvm-sdk.git', tag = "v3.1.1-rc.an", features = [
   'gosh',
 ] }
-tvm_types = { git = 'https://github.com/tvmlabs/tvm-sdk.git', branch = "bls_pop" }
+tvm_types = { git = 'https://github.com/tvmlabs/tvm-sdk.git', tag = "v3.1.1-rc.an" }
 
 
 [build-dependencies]
