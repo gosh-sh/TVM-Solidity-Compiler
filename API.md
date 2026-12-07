@@ -5605,23 +5605,16 @@ bool ok = gosh.zkhalo2VerifyWithVK(vkBlob, public_inputs, proof);
 
 #### gosh.blsPopVerify
 ```TVMSolidity
-gosh.blsPopVerify(TvmSlice pubkey, TvmSlice context, TvmSlice signature) returns (bool)
 gosh.blsPopVerify(TvmSlice pubkey, address wallet, TvmSlice signature) returns (bool)
 ```
 
-Checks a BLS12-381 proof of possession (TVM opcode `BLSPOPVERIFY`, `0xC7 0x4C`): `signature` must be a min-pk signature by the owner of `pubkey` over `pubkey ‖ context` with the domain separation tag `BLS_POP_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_`. `pubkey` is the 48-byte compressed G1 key, `signature` the 96-byte compressed G2 signature, `context` any whole number of bytes (empty, or for example the 256-bit account id of the wallet the key is registered from, which stops anyone from replaying the proof from another wallet). Returns `false` for wrong lengths, a `context` that is not whole bytes, points that do not decode or lie outside the subgroup, the identity key and a wrong signature; it never throws on the operand values. Costs 61000 gas.
+Checks a wallet-bound BLS12-381 proof of possession using TVM opcode `BLSPOPVERIFY` (`0xC7 0x4C`, 61000 gas). `pubkey` is a 48-byte compressed G1 key and `signature` is a 96-byte compressed G2 signature over the public key followed by the wallet's 256-bit account id (`wallet.value`, 32 bytes). The workchain is excluded from the signed message. The domain separation tag is `BLS_POP_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_`.
 
-The `address` overload binds the proof to a wallet: it uses the 256-bit account id of `wallet` (`wallet.value`, 32 bytes) as `context`. The workchain is not part of the message. The two calls below are equivalent:
+The function returns `false` for incorrect key or signature lengths, invalid points, points outside the subgroup, the identity key, or a signature that fails verification. Use a wallet address the contract verifies, such as `msg.sender` for a staking request.
 
 ```TVMSolidity
 bool ok = gosh.blsPopVerify(TvmSlice(bls_pubkey), wallet, TvmSlice(pop));
-
-TvmBuilder ctx;
-ctx.store(wallet.value);
-bool same = gosh.blsPopVerify(TvmSlice(bls_pubkey), ctx.toSlice(), TvmSlice(pop));
 ```
-
-Pass a wallet address the contract trusts (for example the `msg.sender` of the request), not one taken from the request parameters, or the binding protects nothing.
 
 #### gosh.check_layer_hash
 ```TVMSolidity

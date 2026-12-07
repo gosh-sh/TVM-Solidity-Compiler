@@ -2608,8 +2608,6 @@ void FunctionCallCompiler::goshFunction() {
         		return "SHA256";
       		case FunctionType::Kind::GoshKECCAK256:
         		return "KECCAK256";
-			case FunctionType::Kind::GoshBLSPOPVERIFY:
-				return "BLSPOPVERIFY";
 			case FunctionType::Kind::GoshVergrth16:
          		return "VERGRTH16";
 			case FunctionType::Kind::GoshPoseidon:

@@ -1,7 +1,6 @@
 ### Unreleased
 Compiler features:
-* Supported `gosh.blsPopVerify(TvmSlice pubkey, TvmSlice context, TvmSlice signature) returns (bool)`: BLS12-381 proof-of-possession check, TVM instruction `BLSPOPVERIFY` (`C74C`). The signed message is `pubkey ‖ context`, the DST is `BLS_POP_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_`. Needs a `tvm-sdk` whose assembler knows `BLSPOPVERIFY` and a node whose VM executes it; until the `tvm-sdk` pin is moved, a contract that calls it fails to assemble with `Unknown operation BLSPOPVERIFY`.
-* Supported the overload `gosh.blsPopVerify(TvmSlice pubkey, address wallet, TvmSlice signature) returns (bool)`: checks a proof of possession bound to `wallet`, using its 256-bit account id as the context.
+* Added `gosh.blsPopVerify(TvmSlice pubkey, address wallet, TvmSlice signature) returns (bool)` to verify a BLS12-381 proof of possession bound to a wallet. The signed message contains the public key followed by the wallet's 256-bit account id. Assembling and executing contracts that call this function requires TVM SDK and VM support for `BLSPOPVERIFY` (`C74C`).
 
 ### 0.81.1 (2026-10-26)
 Bugfixes:
