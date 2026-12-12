@@ -1,6 +1,9 @@
-### Unreleased
+### 0.81.2 (2026-12-12)
 Compiler features:
 * Added `gosh.blsPopVerify(TvmSlice pubkey, address wallet, TvmSlice signature) returns (bool)` to verify a BLS12-381 proof of possession bound to a wallet. The signed message contains the public key followed by the wallet's 256-bit account id. Assembling and executing contracts that call this function requires TVM SDK and VM support for `BLSPOPVERIFY` (`C74C`).
+
+Other changes:
+* Moved `tvm-sdk` dependencies to release tag `v3.1.1.an`.
 
 ### 0.81.1 (2026-10-26)
 Bugfixes:
