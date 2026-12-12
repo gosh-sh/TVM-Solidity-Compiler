@@ -627,6 +627,7 @@ Pointer<StackOpcode> gen(const std::string& cmd) {
     	{"SHA1", {1, 1, true}},
     	{"SHA256", {1, 1, true}},
     	{"KECCAK256", {1, 1, true}},
+		{"BLSPOPVERIFY", {3, 1, true}},
 		{"VERGRTH16", {2, 1, true}},
 		{"POSEIDON", {7, 1, true}},
 		{"ZKHALO2VERIFY", {2, 1, true}},

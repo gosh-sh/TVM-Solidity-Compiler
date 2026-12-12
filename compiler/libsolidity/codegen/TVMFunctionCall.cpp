@@ -2560,6 +2560,22 @@ void FunctionCallCompiler::blsFunction() {
 }
 
 void FunctionCallCompiler::goshFunction() {
+	if (m_funcType->kind() == FunctionType::Kind::GoshBLSPOPVERIFYWallet) {
+		pushArgs(); // pubkey wallet signature
+		m_pusher.push(createNode<HardCode>(std::vector<std::string>{
+			"SWAP",         // pubkey signature wallet
+			"PARSEMSGADDR",
+			"INDEX 3",
+			"PLDU 256",     // pubkey signature account_id
+			"NEWC",
+			"STU 256",
+			"ENDC",
+			"CTOS",         // pubkey signature context
+			"SWAP",         // pubkey context signature
+			"BLSPOPVERIFY"
+		}, 3, 1, false));
+		return;
+	}
 	auto typeToOpcode = [&]() -> std::string {
 		switch (m_funcType->kind()) {
 			case FunctionType::Kind::GoshDiff:

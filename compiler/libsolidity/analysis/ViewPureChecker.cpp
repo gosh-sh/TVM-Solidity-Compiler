@@ -407,6 +407,7 @@ void ViewPureChecker::endVisit(MemberAccess const& _memberAccess)
             {MagicType::Kind::Gosh, "sha1"},
             {MagicType::Kind::Gosh, "sha256"},
             {MagicType::Kind::Gosh, "keccak256"},
+            {MagicType::Kind::Gosh, "blsPopVerify"},
             {MagicType::Kind::Gosh, "mintecc"},
             {MagicType::Kind::Gosh, "runwasm"},
             {MagicType::Kind::Gosh, "runwasmconcatmultiarg"},
